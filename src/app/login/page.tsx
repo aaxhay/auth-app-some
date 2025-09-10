@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import { useRouter } from "next/navigation";
 // import { axios } from "axios";
 
@@ -11,8 +11,21 @@ export default function LoginupPage() {
     password: "",
     username: "",
   });
+  
+  const [buttonDisabled, setButtonDisabled] = useState(false);
 
   const onLogin= async () => {};
+
+  useEffect(() => {
+      if (
+        user.password.length > 0 &&
+        user.email.length > 0
+      ) {
+        setButtonDisabled(false);
+      } else {
+        setButtonDisabled(true);
+      }
+    }, [user]);
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen py-2">
@@ -40,9 +53,9 @@ export default function LoginupPage() {
           />
         </span>
 
-      <button onClick={onLogin} className="mt-2 p-2 bg-orange-500 text-2xl rounded-lg ">Login</button>
+      <button onClick={onLogin} className="mt-2 p-2 bg-orange-500 text-2xl rounded-lg ">{buttonDisabled ? "No Login" : "Login"}</button>
 
-       <Link className="mt-2" href={"/signup"}>dont have an account yet ? Sign up😁</Link>
+       <Link className="mt-2" href={"/signup"}>don't have an account yet ? Sign up😁</Link>
     </div>
   );
 }
