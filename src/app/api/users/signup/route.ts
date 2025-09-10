@@ -12,7 +12,7 @@ export async function POST(request: NextRequest) {
 
     const user = await User.findOne({ email });
 
-    if (user) {
+    if (user) { 
       return NextResponse.json(
         { error: "user already exists" },
         { status: 400 }

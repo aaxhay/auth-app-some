@@ -3,9 +3,12 @@
 import Link from "next/link";
 import React, { useState,useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { NextResponse } from "next/server";
+import axios from "axios";
 // import { axios } from "axios";
 
 export default function LoginupPage() {
+  const router = useRouter();
   const [user, setUser] = React.useState({
     email: "",
     password: "",
@@ -13,8 +16,22 @@ export default function LoginupPage() {
   });
   
   const [buttonDisabled, setButtonDisabled] = useState(false);
+  const [loading,setLoading] = React.useState(false);
 
-  const onLogin= async () => {};
+  const onLogin= async () => {
+    try {
+      setLoading(true)
+      const response = await axios.post('api/users/login',user);
+      console.log("Login Sucessful",response.data);
+      router.push('/profile')
+      
+      
+    } catch (error:any) {
+      return NextResponse.json({error:error.message},{status:500})
+    }finally{
+      setLoading(false)
+    }
+  };
 
   useEffect(() => {
       if (
@@ -29,7 +46,7 @@ export default function LoginupPage() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen py-2">
-      <h1 className="text-3xl">Login 😼</h1>
+      <h1 className="text-3xl">{loading ? 'Processing' : 'Login'} 😼</h1>
       <hr/>
         <label className="text-lg" htmlFor="Email">Email </label>
         <span>

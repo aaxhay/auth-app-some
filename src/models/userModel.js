@@ -12,6 +12,10 @@ const userModel = new mongoose.Schema({
     required: true,
     unique: true,
   },
+  password : {
+    type : String,
+    required : true,
+  },
   isVerified: {
     type: Boolean,
     default: false,
@@ -27,5 +31,4 @@ const userModel = new mongoose.Schema({
 });
 
 const User = mongoose.models.users || mongoose.model("user", userModel);
-
 export default User;

@@ -3,11 +3,14 @@
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import toast, { Toaster } from "react-hot-toast";
+import axios from "axios";
 // import { axios } from "axios";
 
 export default function SignupPage() {
   const router = useRouter();
   const [buttonDisabled, setButtonDisabled] = useState(false);
+  const [loading,setLoading] = React.useState(false);
   const [user, setUser] = React.useState({
     email: "",
     password: "",
@@ -26,11 +29,30 @@ export default function SignupPage() {
     }
   }, [user]);
 
-  const onSignup = async () => {};
+  const onSignup = async () => {
+    try {
+      setLoading(true)
+      const response = await axios.post('/api/users/signup',user)
+      console.log("signUp Success",response.data);
+      router.push('/login')
+      
+    } catch (error:any) {
+      console.log("Signup Failed",error.message);
+      toast.error(error.message)
+    }finally{
+      setLoading(false)
+    }
+  };
 
+   
+  // const forToast = () =>{
+  //   toast.error("its working",{position : 'top-center',style:{
+  //     backgroundColor : "white",color : "black"
+  //   }})
+  // }
   return (
     <div className="flex flex-col items-center justify-center min-h-screen py-2">
-      <h1 className="text-3xl">signUp 🫣</h1>
+      <h1 className="text-3xl">{loading ? "Please Wait" : "signUp" }🫣</h1>
       <hr />
       <label className="text-lg" htmlFor="username">
         Username{" "}
@@ -70,7 +92,9 @@ export default function SignupPage() {
           onChange={(e) => setUser({ ...user, password: e.target.value })}
         />
       </span>
-
+       
+      <div><Toaster/></div>
+      
       <button
         onClick={onSignup}
         className="mt-2 p-2 bg-orange-500 text-2xl rounded-lg "
