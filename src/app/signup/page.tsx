@@ -5,7 +5,6 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import toast, { Toaster } from "react-hot-toast";
 import axios from "axios";
-// import { axios } from "axios";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -59,7 +58,7 @@ export default function SignupPage() {
       </label>
       <span>
         <input
-          className="border-1-gray bg-gray-100 text-black p-1 rounded-md"
+          className="border-white bg-gray-100 text-black p-1 rounded-md"
           type="text"
           id = "username"
           value={user.username}
@@ -72,7 +71,7 @@ export default function SignupPage() {
       </label>
       <span>
         <input
-          className="border-1-gray bg-gray-100 text-black p-1 rounded-md"
+          className="bg-gray-100 text-black p-1 rounded-md"
           type="email"
           id = "email"
           value={user.email}

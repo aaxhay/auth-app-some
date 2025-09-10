@@ -36,7 +36,7 @@ try {
 
     const response = NextResponse.json({message:"logged in Sucessfully",success:true})
     
-    response.cookies.set('Token',token);
+    response.cookies.set('token',token,{httpOnly:true});
 
     return response;
 

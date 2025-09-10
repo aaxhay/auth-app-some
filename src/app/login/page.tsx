@@ -21,7 +21,7 @@ export default function LoginupPage() {
   const onLogin= async () => {
     try {
       setLoading(true)
-      const response = await axios.post('api/users/login',user);
+      const response = await axios.post('/api/users/login',user);
       console.log("Login Sucessful",response.data);
       router.push('/profile')
       
