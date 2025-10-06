@@ -1,4 +1,3 @@
-import { verify } from "crypto";
 import mongoose from "mongoose";
 
 const userModel = new mongoose.Schema({
@@ -30,5 +29,10 @@ const userModel = new mongoose.Schema({
   verifyTokenExpiery: Date,
 });
 
-const User = mongoose.models.users || mongoose.model("user", userModel);
+const User = mongoose.models.user || mongoose.model("user", userModel);
 export default User;
+
+
+// const User = mongoose.models.user || mongoose.model("user", userModel);
+// export default User;
+

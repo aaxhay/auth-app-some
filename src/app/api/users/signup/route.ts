@@ -2,6 +2,7 @@ import { connect } from "@/dbConfig/dbConfig";
 import { NextRequest, NextResponse } from "next/server";
 import User from "@/models/userModel";
 import bcrypt from "bcryptjs";
+import { sendEmail } from "@/helpers/mailer";
 
 connect();
 
@@ -30,6 +31,8 @@ export async function POST(request: NextRequest) {
 
     const createdUser = await newUser.save();
     console.log(createdUser);
+
+    await sendEmail({email,emailType:'VERIFY',userId : createdUser._id})
 
     return NextResponse.json(
       { message: "User Created Successfully" },
